@@ -1,0 +1,54 @@
+# ============================================================
+#  .github/workflows/weather.yml
+#  بيجيب الطقس الحقيقي من OpenWeather بمفتاحك، وبيحفظ النتيجة
+#  في data/weather.json جوه الريبو. الصفحة بتقرا الملف ده بس.
+#  المفتاح بيفضل في الـ runner، وعمره ما بيوصل للمتصفح ولا للملف.
+# ============================================================
+
+name: تحديث الطقس
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # كل ساعة
+  workflow_dispatch:           # وكمان بإيدك من تبويب Actions
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch-weather.mjs'
+      - '.github/workflows/weather.yml'
+
+permissions:
+  contents: write              # محتاجينها عشان نحفظ data/weather.json
+
+concurrency:
+  group: weather-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: نجيب الكود
+        uses: actions/checkout@v4
+
+      - name: نجهز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نجلب الطقس من OpenWeather
+        env:
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
+        run: node scripts/fetch-weather.mjs
+
+      - name: نحفظ الملف في الريبو
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain data/weather.json)" ]; then
+            echo "مفيش تغيير في البيانات، مش محتاجين commit."
+            exit 0
+          fi
+          git add data/weather.json
+          git commit -m "تحديث بيانات الطقس من OpenWeather"
+          git push
