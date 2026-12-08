@@ -52,3 +52,5 @@ jobs:
           git add data/weather.json
           git commit -m "تحديث بيانات الطقس من OpenWeather"
           git push
+
+# اعادة تسجيل الجدولة عند جيت هب (8 ديسمبر 2026)
