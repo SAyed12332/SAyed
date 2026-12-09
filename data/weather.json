@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T05:50:50.116Z",
+  "generated_at": "2026-12-09T21:06:42.714Z",
   "source": "OpenWeather",
   "place": "المنصورة",
   "ok": true,
-  "temp": 11,
+  "temp": 10,
   "feels_like": 10,
-  "condition": "مطر خفيف",
-  "humidity": 85,
-  "wind_kmh": 10,
-  "icon": "rain",
-  "theme": "rain",
-  "observed_at": "2026-12-09T05:50:50.000Z"
+  "condition": "غائم جزئي",
+  "humidity": 89,
+  "wind_kmh": 7,
+  "icon": "cloudMoon",
+  "theme": "clearNight",
+  "observed_at": "2026-12-09T21:06:42.000Z"
 }
