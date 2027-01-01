@@ -1,321 +1,187 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<title>الطقس · المنصورة</title>
-<meta name="description" content="حالة الطقس في المنصورة">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%2300d4ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Error 404 (Not Found)!!1</title>
 <style>
-  :root{
-    --bg1:#0b1220;
-    --bg2:#14243a;
-    --fg:#eef3f9;
-    --muted:#8b98ab;
-    --line:rgba(255,255,255,.08);
-    --accent:#00d4ff;
-    color-scheme: dark;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
+  *{margin:0;padding:0}
+  html,code{font:15px/22px arial,sans-serif}
+  html{background:#fff;color:#222;padding:15px}
   body{
-    margin:0;
-    background:radial-gradient(130% 85% at 50% -10%, var(--bg2), var(--bg1) 62%) no-repeat, var(--bg1);
-    background-attachment:fixed;
-    color:var(--fg);
-    font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    display:grid;
-    place-items:center;
-    padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-    -webkit-font-smoothing:antialiased;
-    transition:background-color .6s ease;
-  }
-  main{
-    width:100%;
-    max-width:420px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    animation:rise .7s cubic-bezier(.22,.61,.36,1) both;
-  }
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-  .place{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:.95rem;
-    color:var(--muted);
-    letter-spacing:.01em;
-  }
-  .place i{
-    width:6px;height:6px;border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 10px var(--accent);
-    display:block;
-  }
-
-  .icon{
-    width:88px;height:88px;
-    margin:26px 0 6px;
-    color:var(--fg);
-    opacity:.92;
-  }
-  .icon svg{width:100%;height:100%;display:block}
-
-  .temp{
-    line-height:.9;
-    font-weight:200;
-    font-size:clamp(5.6rem, 27vw, 8.2rem);
-    letter-spacing:-.045em;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .temp .deg{
-    display:inline-block;
-    font-size:.26em;
-    font-weight:300;
-    line-height:1;
-    vertical-align:top;
+    margin:7% auto 0;
+    max-width:390px;
+    min-height:180px;
+    padding:30px 0 15px;
     position:relative;
-    top:.32em;
-    margin-inline-start:.08em;
-    color:var(--accent);
-    opacity:.9;
+    padding-bottom:80px;
+  }
+  .wrap{padding-right:205px}
+  p{margin:11px 0 22px}
+  ins{color:#777;text-decoration:none}
+  code{color:#222}
+  a{color:#1a73e8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid #4285f4;outline-offset:2px}
+
+  #logo{display:inline-block;height:54px;width:150px}
+  #logo svg{display:block;height:54px;width:150px}
+
+  .robot{
+    position:absolute;
+    top:5px;
+    right:0;
+    width:171px;
+    height:213px;
+    pointer-events:none;
   }
 
-  .cond{
-    margin-top:10px;
-    font-size:1.12rem;
-    font-weight:400;
-    color:#cfdae8;
+  .contact{
+    margin:0 0 22px;
+    font-size:15px;
+    line-height:22px;
+    color:#777;
+    text-align:right;
+    padding:0 6px;
   }
 
-  .stats{
-    width:100%;
-    margin-top:34px;
-    padding-top:20px;
-    border-top:1px solid var(--line);
-    display:flex;
-    justify-content:space-around;
-    gap:12px;
+  .tg-wrap{
+    margin:2px 0 26px;
+    text-align:center;
   }
-  .stats div{display:flex;flex-direction:column;gap:6px}
-  .stats b{font-size:1.02rem;font-weight:500;font-variant-numeric:tabular-nums}
-  .stats span{font-size:.7rem;color:var(--muted);letter-spacing:.03em}
-
-  .foot{
-    margin-top:20px;
-    font-size:.68rem;
-    color:#5b6979;
-    letter-spacing:.02em;
-    min-height:1em;
-  }
-
-  .retry{
-    margin-top:14px;
-    display:none;
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--muted);
-    font:inherit;
-    font-size:.75rem;
-    padding:7px 16px;
+  a.tg{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 24px;
     border-radius:999px;
-    cursor:pointer;
-    transition:border-color .2s, color .2s;
+    background:#229ed9;
+    color:#fff;
+    font:600 15px/1 arial,sans-serif;
+    text-decoration:none;
+    direction:ltr;
+    box-shadow:0 2px 6px rgba(34,158,217,.28);
+    transition:background .15s ease, transform .15s ease;
   }
-  .retry:hover{border-color:var(--accent);color:var(--fg)}
-  .retry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  body.err .retry{display:inline-block}
+  a.tg:hover{background:#1c8cc0;text-decoration:none}
+  a.tg:active{transform:scale(.98)}
+  a.tg svg{width:20px;height:20px;flex:none}
+
+  footer{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#f2f2f2;
+    border-top:1px solid #e4e4e4;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px 22px;
+    padding:12px 22px;
+    font:14px/20px arial,sans-serif;
+  }
+  footer a, footer span{color:#70757a}
+  footer a:hover{text-decoration:underline}
+  footer .grp{display:flex;flex-wrap:wrap;gap:6px 22px}
+
+  @media screen and (max-width:772px){
+    body{margin-top:0;max-width:none}
+    .wrap{padding-right:0}
+    .robot{
+      position:static;
+      display:block;
+      width:112px;
+      height:auto;
+      margin:0 auto 16px;
+    }
+    .tg-wrap{margin:6px 0 4px}
+    footer{position:static;margin-top:30px;justify-content:center;padding:12px 16px;font-size:13px}
+    footer .grp{gap:6px 16px;justify-content:center}
+    body{padding-bottom:0}
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="place"><i></i>المنصورة</div>
 
-  <div class="icon" id="icon" aria-hidden="true"></div>
+  <a href="https://www.google.com/" aria-label="Google"><span id="logo">
+    <svg viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google">
+      <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+      <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.51-4.5 11.51-13v-3.42h-.31c-1.93 2.4-5.69 4.5-10.44 4.5-9.99 0-19.17-8.64-19.17-21.52 0-12.77 9.17-21.6 19.17-21.6 4.75 0 8.51 2.1 10.44 4.5h.31V26.34h9.55zm-8.87 20.84c0-7.9-5.28-13.44-11.97-13.44-6.78 0-12.51 5.55-12.51 13.44 0 7.9 5.73 13.44 12.51 13.44 6.69 0 11.97-5.55 11.97-13.44z"/>
+      <path fill="#34A853" d="M225.28 13.15v57.53h-9.4V13.15h9.4z"/>
+      <path fill="#EA4335" d="M261.5 58.02l7.54 5.02c-2.42 3.6-8.35 9.79-18.35 9.79-12.51 0-21.73-9.41-21.73-22.18 0-12.85 9.31-22.18 21.13-22.18 11.9 0 18.35 9.41 19.55 14.35l.94 2.52-26.09 10.82c2.03 3.9 5.35 5.87 9.87 5.87 4.6 0 7.83-2.27 10.14-6.01zm-20.35-8.29l17.83-7.37c-.94-2.4-3.6-4.02-6.83-4.02-4.16 0-9.9 3.69-11 11.39z"/>
+      <path fill="#4285F4" d="M35.29 41.41V32h34.29c.4 2.1.6 4.29.6 6.61 0 8.21-2.25 18.35-9.5 25.6-7.05 7.24-16.06 11.11-25.39 11.11-20.08 0-36.98-16.35-36.98-36.43S15.2 2.46 35.29 2.46c11.06 0 18.95 4.35 24.9 10.05l-7.01 7.01c-4.35-4.09-10.24-6.29-17.89-6.29-14.65 0-26.1 11.79-26.1 26.43s11.45 26.43 26.1 26.43c9.5 0 14.9-3.84 18.35-7.3 2.71-2.71 4.5-6.58 5.19-11.86H35.29z"/>
+    </svg>
+  </span></a>
 
-  <div class="temp"><span id="t">--</span><span class="deg">°</span></div>
-  <div class="cond" id="cond">…</div>
+  <svg class="robot" viewBox="0 0 171 213" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#4a7fd4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antenna -->
+    <line x1="86" y1="14" x2="86" y2="30"/>
+    <path d="M79 14h14"/>
+    <!-- head -->
+    <rect x="42" y="30" width="88" height="46" rx="5"/>
+    <circle cx="70" cy="52" r="3.4" fill="#4a7fd4" stroke="none"/>
+    <circle cx="103" cy="52" r="3.4" fill="#4a7fd4" stroke="none"/>
+    <path d="M70 65c5-5 27-5 32 0"/>
+    <!-- neck -->
+    <path d="M78 76v10M94 76v10"/>
+    <!-- body -->
+    <path d="M50 86h72v62H50z"/>
+    <path d="M62 96h30v18H62z"/>
+    <circle cx="108" cy="126" r="4"/>
+    <path d="M66 138h20"/>
+    <!-- left arm, broken off -->
+    <path d="M50 98c-12 6-18 16-20 28"/>
+    <path d="M30 126c-4 6-4 12 0 16"/>
+    <!-- right arm, broken off -->
+    <path d="M122 100c11 8 15 18 14 30"/>
+    <path d="M136 130c3 7 2 13-2 17"/>
+    <!-- fallen bits -->
+    <path d="M52 168c-6 4-8 10-6 16"/>
+    <path d="M44 186c4 3 9 4 13 2"/>
+    <circle cx="88" cy="176" r="6"/>
+    <path d="M84 180l-8 8"/>
+    <path d="M112 168c8 3 13 9 15 17"/>
+    <path d="M120 190c6 2 11 1 15-2"/>
+    <path d="M74 196l10 6"/>
+    <circle cx="140" cy="196" r="2.4" fill="#4a7fd4" stroke="none"/>
+    <circle cx="62" cy="204" r="2.4" fill="#4a7fd4" stroke="none"/>
+  </svg>
 
-  <div class="stats">
-    <div><b id="feels">—</b><span>بيحس بـ</span></div>
-    <div><b id="hum">—</b><span>رطوبة</span></div>
-    <div><b id="wind">—</b><span>رياح</span></div>
+  <div class="wrap">
+    <p><b>404.</b> <ins>That&rsquo;s an error.</ins></p>
+
+    <p>The requested URL <code id="req-path">/</code> was not found on this server. &nbsp;<ins>That&rsquo;s all we know.</ins></p>
   </div>
 
-  <div class="foot" id="foot"></div>
-  <button class="retry" id="retry" type="button">حاول تاني</button>
-</main>
+  <p class="tg-wrap">
+    <a class="tg" href="https://t.me/ELSAyedAshRaf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.47l-.38 5.34c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.86c.97.54 1.66.26 1.9-.9l3.44-16.1.01-.01c.28-1.29-.47-1.79-1.42-1.44L1.1 9.9C-.16 10.4-.15 11.1.87 11.4l5.24 1.63L18.28 5.5c.57-.38 1.09-.17.66.21z"/></svg>
+      @ELSAyedAshRaf
+    </a>
+  </p>
+
+  <footer>
+    <div class="grp">
+      <a href="#">Advertising</a>
+      <a href="#">Business</a>
+      <a href="#">How Search works</a>
+    </div>
+    <div class="grp">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </footer>
 
 <script>
-(function () {
-  "use strict";
-
-  var DATA = "data/weather.json";
-  var CACHE = "sayed.weather.v2";
-  var STALE_MS = 3 * 60 * 60 * 1000;
-  var REFRESH_MS = 10 * 60 * 1000;
-
-  var el = {
-    t: document.getElementById("t"),
-    cond: document.getElementById("cond"),
-    feels: document.getElementById("feels"),
-    hum: document.getElementById("hum"),
-    wind: document.getElementById("wind"),
-    foot: document.getElementById("foot"),
-    icon: document.getElementById("icon"),
-    retry: document.getElementById("retry")
-  };
-
-  /* ---- icons (stroke, currentColor) ---- */
-  var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">';
-  var ICON = {
-    sun: S + '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>',
-    moon: S + '<path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.9 6.9 0 0 0 10.4 10.4z"/></svg>',
-    cloudSun: S + '<path d="M8.6 4.2v1.6M4.6 8.2H3M6.4 6.1 5.3 5M12.7 6.1l1.1-1.1"/><circle cx="8.6" cy="8.2" r="2.6"/><path d="M9.4 17.6h7.9a3.2 3.2 0 0 0 .3-6.4 4.4 4.4 0 0 0-8.4 1.2 2.6 2.6 0 0 0 .2 5.2z"/></svg>',
-    cloudMoon: S + '<path d="M15.4 5.6a4.6 4.6 0 0 0 4 5.6"/><path d="M9.4 17.6h7.9a3.2 3.2 0 0 0 .3-6.4 4.4 4.4 0 0 0-8.4 1.2 2.6 2.6 0 0 0 .2 5.2z"/></svg>',
-    cloud: S + '<path d="M7.4 18.4h9.1a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.5 1.4 3 3 0 0 0 0 5.8z"/></svg>',
-    fog: S + '<path d="M6.4 12.6h11.2"/><path d="M4.6 16.2h14.8"/><path d="M7.4 19.8h9.2"/><path d="M8.6 6.2h6.8"/></svg>',
-    drizzle: S + '<path d="M7.4 14.4h9.1a3.4 3.4 0 0 0 .4-6.8 4.8 4.8 0 0 0-9.1 1.4 2.8 2.8 0 0 0-.4 5.4z"/><path d="M9 17.4l-.7 2.2M12.6 17.4l-.7 2.2M16.2 17.4l-.7 2.2"/></svg>',
-    rain: S + '<path d="M7.4 13.6h9.1a3.4 3.4 0 0 0 .4-6.8 4.8 4.8 0 0 0-9.1 1.4 2.8 2.8 0 0 0-.4 5.4z"/><path d="M8.8 16.4l-1.2 4M12.4 16.4l-1.2 4M16 16.4l-1.2 4"/></svg>',
-    snow: S + '<path d="M7.4 13.6h9.1a3.4 3.4 0 0 0 .4-6.8 4.8 4.8 0 0 0-9.1 1.4 2.8 2.8 0 0 0-.4 5.4z"/><path d="M8.6 17.2v3M7.3 18.4l2.6 1.2M9.9 18.4l-2.6 1.2M15.4 17.2v3M14.1 18.4l2.6 1.2M16.7 18.4l-2.6 1.2"/></svg>',
-    storm: S + '<path d="M7.4 13.2h9.1a3.4 3.4 0 0 0 .4-6.8 4.8 4.8 0 0 0-9.1 1.4 2.8 2.8 0 0 0-.4 5.4z"/><path d="M12.8 15.6l-2 3.4h2.6l-1.2 2.6"/></svg>'
-  };
-
-  /* ---- WMO weather code -> label + icon + palette ---- */
-  function describe(code, isDay) {
-    var day = isDay !== 0;
-    if (code === 0) return { label: "صحو", icon: day ? "sun" : "moon", theme: day ? "clearDay" : "clearNight" };
-    if (code === 1) return { label: "صحو غالباً", icon: day ? "sun" : "moon", theme: day ? "clearDay" : "clearNight" };
-    if (code === 2) return { label: "غائم جزئياً", icon: day ? "cloudSun" : "cloudMoon", theme: day ? "clearDay" : "clearNight" };
-    if (code === 3) return { label: "غائم", icon: "cloud", theme: "cloud" };
-    if (code === 45 || code === 48) return { label: "شبورة", icon: "fog", theme: "fog" };
-    if (code >= 51 && code <= 57) return { label: "رذاذ", icon: "drizzle", theme: "rain" };
-    if (code >= 61 && code <= 67) return { label: "مطر", icon: "rain", theme: "rain" };
-    if (code >= 71 && code <= 77) return { label: "ثلج", icon: "snow", theme: "snow" };
-    if (code >= 80 && code <= 82) return { label: "زخات مطر", icon: "rain", theme: "rain" };
-    if (code === 85 || code === 86) return { label: "زخات ثلج", icon: "snow", theme: "snow" };
-    if (code >= 95) return { label: "عاصفة رعدية", icon: "storm", theme: "storm" };
-    return { label: "—", icon: "cloud", theme: "cloud" };
-  }
-
-  var THEME = {
-    clearDay:   ["#0a1a2b", "#17415f"],
-    clearNight: ["#05080f", "#101b2e"],
-    cloud:      ["#0b1119", "#1c2836"],
-    fog:        ["#0d1117", "#242c33"],
-    rain:       ["#07111a", "#12303f"],
-    snow:       ["#0b1420", "#233849"],
-    storm:      ["#070b14", "#1b2436"]
-  };
-
-  function applyTheme(name) {
-    var p = THEME[name] || THEME.cloud;
-    var r = document.documentElement.style;
-    r.setProperty("--bg1", p[0]);
-    r.setProperty("--bg2", p[1]);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", p[0]);
-  }
-
-  /* الوقت بتوقيت القاهرة، بأرقام عربية زي الأول */
-  function clock(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    var parts;
-    try {
-      parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit", hour12: true
-      }).formatToParts(d);
-    } catch (e) {
-      parts = null;
-    }
-    var h = "", m = "", ap = "";
-    if (parts) {
-      for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === "hour") h = parts[i].value;
-        else if (parts[i].type === "minute") m = parts[i].value;
-        else if (parts[i].type === "dayPeriod") ap = parts[i].value;
-      }
-    } else {
-      h = String(d.getHours()); m = d.getMinutes() < 10 ? "0" + d.getMinutes() : String(d.getMinutes());
-      ap = d.getHours() < 12 ? "AM" : "PM";
-    }
-    if (m.length < 2) m = "0" + m;
-    return h + ":" + m + " " + (/^A/i.test(ap) ? "ص" : "م");
-  }
-
-  function render(d, note) {
-    el.t.textContent = Math.round(d.temp);
-    el.cond.textContent = d.condition || "—";
-    el.icon.innerHTML = ICON[d.icon] || ICON.cloud;
-    el.feels.textContent = Math.round(d.feels_like) + "°";
-    el.hum.textContent = Math.round(d.humidity) + "%";
-    el.wind.textContent = Math.round(d.wind_kmh) + " كم/س";
-    el.foot.textContent = "آخر تحديث " + clock(d.observed_at) + (note ? " · " + note : "");
-    applyTheme(d.theme);
-    document.body.classList.remove("err");
-  }
-
-  function readCache() {
-    try {
-      var c = JSON.parse(localStorage.getItem(CACHE) || "null");
-      return c && c.ok === true && typeof c.temp === "number" ? c : null;
-    } catch (e) { return null; }
-  }
-  function writeCache(d) {
-    try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
-  }
-
-  function fail() {
-    var c = readCache();
-    if (c) { render(c, "بدون تحديث"); return; }
-    el.t.textContent = "--";
-    el.cond.textContent = "مفيش اتصال";
-    el.feels.textContent = el.hum.textContent = el.wind.textContent = "—";
-    el.foot.textContent = "";
-    document.body.classList.add("err");
-  }
-
-  function load() {
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
-    fetch(DATA + "?v=" + Date.now(), { signal: ctrl.signal, cache: "no-store" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (j) {
-        clearTimeout(timer);
-        if (!j || j.ok !== true || typeof j.temp !== "number") throw new Error("bad payload");
-        var age = Date.now() - new Date(j.observed_at).getTime();
-        var stale = !(age >= 0 && age <= STALE_MS);
-        if (stale) {
-          var c = readCache();
-          if (c) { render(c, "بدون تحديث"); return; }
-        }
-        render(j, stale ? "بدون تحديث" : "");
-        writeCache(j);
-      })
-      .catch(function () {
-        clearTimeout(timer);
-        fail();
-      });
-  }
-
-  el.retry.addEventListener("click", load);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) load();
-  });
-
-  var cached = readCache();
-  if (cached) render(cached, "");
-  load();
-  setInterval(load, REFRESH_MS);
-})();
+  (function(){
+    var p = location.pathname || '/';
+    var el = document.getElementById('req-path');
+    if (el) el.textContent = p;
+  })();
 </script>
 </body>
 </html>
