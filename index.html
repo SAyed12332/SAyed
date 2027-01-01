@@ -1,112 +1,251 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Error 404 (Not Found)!!1</title>
+
+<!-- Theme + language are applied before first paint, so there is no flash. -->
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('booting');
+
+  function param(name) {
+    try {
+      return new URLSearchParams(location.search).get(name);
+    } catch (e) { return null; }
+  }
+
+  // Theme: explicit choice wins, otherwise follow the system setting.
+  var saved = null;
+  try { saved = localStorage.getItem('s404-theme'); } catch (e) {}
+  var pref = param('theme') || saved || 'system';
+  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = pref === 'dark' || pref === 'light' ? pref : (systemDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-theme-pref', pref);
+
+  // Language: ?lang= wins, then the saved choice, then English.
+  var lang = param('lang');
+  if (lang !== 'en' && lang !== 'ar' && lang !== 'ckb') {
+    try { lang = localStorage.getItem('s404-lang'); } catch (e) { lang = null; }
+  }
+  if (lang !== 'ar' && lang !== 'ckb') lang = 'en';
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+  root.setAttribute('data-lang', lang);
+})();
+</script>
+
 <style>
-  *{margin:0;padding:0}
-  html,code{font:15px/22px arial,sans-serif}
-  html{background:#fff;color:#222;padding:15px}
-  body{
-    margin:7% auto 0;
-    max-width:390px;
-    min-height:180px;
-    padding:30px 0 15px;
-    position:relative;
-    padding-bottom:80px;
+  /* ---------- design tokens ---------- */
+  :root {
+    --bg: #fff;
+    --fg: #222;
+    --muted: #777;
+    --link: #1a73e8;
+    --rule: #e8eaed;
+    --footer-bg: #f2f2f2;
+    --footer-fg: #70757a;
+    --footer-border: #e4e4e4;
+    --robot: #4a7fd4;
+    --hover: rgba(60, 64, 67, .08);
+    color-scheme: light;
   }
-  .wrap{padding-right:205px}
-  p{margin:11px 0 22px}
-  ins{color:#777;text-decoration:none}
-  code{color:#222}
-  a{color:#1a73e8;text-decoration:none}
-  a:hover{text-decoration:underline}
-  a:focus-visible{outline:2px solid #4285f4;outline-offset:2px}
-
-  #logo{display:inline-block;height:54px;width:150px}
-  #logo svg{display:block;height:54px;width:150px}
-
-  .robot{
-    position:absolute;
-    top:5px;
-    right:0;
-    width:171px;
-    height:213px;
-    pointer-events:none;
+  :root[data-theme="dark"] {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --link: #8ab4f8;
+    --rule: #3c4043;
+    --footer-bg: #171717;
+    --footer-fg: #9aa0a6;
+    --footer-border: #3c4043;
+    --robot: #8ab4f8;
+    --hover: rgba(232, 234, 237, .1);
+    color-scheme: dark;
   }
 
-  .contact{
-    margin:0 0 22px;
-    font-size:15px;
-    line-height:22px;
-    color:#777;
-    text-align:right;
-    padding:0 6px;
+  /* ---------- base (values taken from Google's own 404 page) ---------- */
+  * { margin: 0; padding: 0; }
+  html, code { font: 15px/22px arial, sans-serif; }
+  html { background: var(--bg); color: var(--fg); padding: 15px; }
+  body {
+    margin: 7% auto 0;
+    max-width: 390px;
+    min-height: 180px;
+    padding: 30px 0 90px;
+    position: relative;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* The entrance animation lives on .page, never on body: a transform or a
+     partial opacity on body would make it the containing block of the fixed
+     footer and drag the footer into the page flow. */
+  html.booting body { visibility: hidden; }
+  .page.reveal { animation: rise .24s ease-out both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
   }
 
-  .tg-wrap{
-    margin:2px 0 26px;
-    text-align:center;
-  }
-  a.tg{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:13px 24px;
-    border-radius:999px;
-    background:#229ed9;
-    color:#fff;
-    font:600 15px/1 arial,sans-serif;
-    text-decoration:none;
-    direction:ltr;
-    box-shadow:0 2px 6px rgba(34,158,217,.28);
-    transition:background .15s ease, transform .15s ease;
-  }
-  a.tg:hover{background:#1c8cc0;text-decoration:none}
-  a.tg:active{transform:scale(.98)}
-  a.tg svg{width:20px;height:20px;flex:none}
+  .wrap { padding-right: 205px; }
+  [dir="rtl"] .wrap { padding-right: 0; padding-left: 205px; }
 
-  footer{
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    background:#f2f2f2;
-    border-top:1px solid #e4e4e4;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:6px 22px;
-    padding:12px 22px;
-    font:14px/20px arial,sans-serif;
-  }
-  footer a, footer span{color:#70757a}
-  footer a:hover{text-decoration:underline}
-  footer .grp{display:flex;flex-wrap:wrap;gap:6px 22px}
+  p { margin: 11px 0 22px; }
+  ins { color: var(--muted); text-decoration: none; }
+  code { color: var(--fg); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-  @media screen and (max-width:772px){
-    body{margin-top:0;max-width:none}
-    .wrap{padding-right:0}
-    .robot{
-      position:static;
-      display:block;
-      width:112px;
-      height:auto;
-      margin:0 auto 16px;
+  /* visible focus everywhere */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  #logo { display: inline-block; height: 54px; width: 150px; }
+  #logo svg { display: block; height: 54px; width: 150px; }
+
+  .robot {
+    position: absolute;
+    top: 5px;
+    right: 0;
+    width: 171px;
+    height: 213px;
+    stroke: var(--robot);
+    color: var(--robot);
+    pointer-events: none;
+  }
+  [dir="rtl"] .robot { right: auto; left: 0; }
+
+  /* Telegram contact */
+  .tg-wrap { margin: 2px 0 26px; text-align: center; }
+  a.tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px;
+    min-height: 44px;
+    border-radius: 999px;
+    background: #229ed9;
+    color: #fff;
+    font: 600 15px/1 arial, sans-serif;
+    text-decoration: none;
+    direction: ltr;
+    box-shadow: 0 2px 6px rgba(34, 158, 217, .28);
+    transition: background .15s ease, transform .15s ease;
+  }
+  a.tg:hover { background: #1c8cc0; text-decoration: none; }
+  a.tg:active { transform: scale(.98); }
+  a.tg svg { width: 20px; height: 20px; flex: none; }
+
+  /* ---------- footer ---------- */
+  footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--footer-bg);
+    border-top: 1px solid var(--footer-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 8px 20px;
+    font: 14px/20px arial, sans-serif;
+  }
+  footer a { color: var(--footer-fg); }
+  footer a:hover { text-decoration: underline; }
+  .grp { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 20px; }
+
+  .langs { display: flex; align-items: center; gap: 2px; }
+  .lang {
+    background: none;
+    border: 0;
+    font: inherit;
+    color: var(--footer-fg);
+    cursor: pointer;
+    padding: 8px 6px;
+    min-height: 40px;
+    min-width: 40px;
+    border-radius: 4px;
+  }
+  .lang:hover { text-decoration: underline; }
+  .lang[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
+
+  .icon-btn {
+    background: none;
+    border: 0;
+    color: var(--footer-fg);
+    cursor: pointer;
+    padding: 8px;
+    min-height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease;
+  }
+  .icon-btn:hover { background: var(--hover); }
+  .icon-btn svg { width: 18px; height: 18px; display: block; }
+  :root[data-theme="light"] .icon-sun { display: none; }
+  :root[data-theme="dark"] .icon-moon { display: none; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- small screens ---------- */
+  @media screen and (max-width: 772px) {
+    body { margin-top: 0; max-width: none; padding-bottom: 24px; }
+    .wrap, [dir="rtl"] .wrap { padding-right: 0; padding-left: 0; }
+    .robot {
+      position: static;
+      display: block;
+      width: 112px;
+      height: auto;
+      margin: 0 auto 16px;
     }
-    .tg-wrap{margin:6px 0 4px}
-    footer{position:static;margin-top:30px;justify-content:center;padding:12px 16px;font-size:13px}
-    footer .grp{gap:6px 16px;justify-content:center}
-    body{padding-bottom:0}
+    .tg-wrap { margin: 6px 0 8px; }
+    footer {
+      position: static;
+      margin-top: 26px;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .grp { justify-content: center; gap: 2px 14px; }
+    .icon-btn { min-height: 44px; min-width: 44px; }
+    .lang { min-height: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
   }
 </style>
 </head>
 <body>
 
-  <a href="https://www.google.com/" aria-label="Google"><span id="logo">
+<div class="page">
+
+  <a id="home-link" href="https://www.google.com/" aria-label="Google"><span id="logo">
     <svg viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google">
       <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
       <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
@@ -117,29 +256,22 @@
     </svg>
   </span></a>
 
-  <svg class="robot" viewBox="0 0 171 213" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#4a7fd4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <!-- antenna -->
+  <svg class="robot" viewBox="0 0 171 213" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <line x1="86" y1="14" x2="86" y2="30"/>
     <path d="M79 14h14"/>
-    <!-- head -->
     <rect x="42" y="30" width="88" height="46" rx="5"/>
-    <circle cx="70" cy="52" r="3.4" fill="#4a7fd4" stroke="none"/>
-    <circle cx="103" cy="52" r="3.4" fill="#4a7fd4" stroke="none"/>
+    <circle cx="70" cy="52" r="3.4" fill="currentColor" stroke="none" class="eye"/>
+    <circle cx="103" cy="52" r="3.4" fill="currentColor" stroke="none" class="eye"/>
     <path d="M70 65c5-5 27-5 32 0"/>
-    <!-- neck -->
     <path d="M78 76v10M94 76v10"/>
-    <!-- body -->
     <path d="M50 86h72v62H50z"/>
     <path d="M62 96h30v18H62z"/>
     <circle cx="108" cy="126" r="4"/>
     <path d="M66 138h20"/>
-    <!-- left arm, broken off -->
     <path d="M50 98c-12 6-18 16-20 28"/>
     <path d="M30 126c-4 6-4 12 0 16"/>
-    <!-- right arm, broken off -->
     <path d="M122 100c11 8 15 18 14 30"/>
     <path d="M136 130c3 7 2 13-2 17"/>
-    <!-- fallen bits -->
     <path d="M52 168c-6 4-8 10-6 16"/>
     <path d="M44 186c4 3 9 4 13 2"/>
     <circle cx="88" cy="176" r="6"/>
@@ -147,41 +279,187 @@
     <path d="M112 168c8 3 13 9 15 17"/>
     <path d="M120 190c6 2 11 1 15-2"/>
     <path d="M74 196l10 6"/>
-    <circle cx="140" cy="196" r="2.4" fill="#4a7fd4" stroke="none"/>
-    <circle cx="62" cy="204" r="2.4" fill="#4a7fd4" stroke="none"/>
+    <circle cx="140" cy="196" r="2.4" fill="currentColor" stroke="none" class="eye"/>
+    <circle cx="62" cy="204" r="2.4" fill="currentColor" stroke="none" class="eye"/>
   </svg>
 
   <div class="wrap">
-    <p><b>404.</b> <ins>That&rsquo;s an error.</ins></p>
+    <p><b dir="ltr">404.</b> <ins data-i18n="err">That&rsquo;s an error.</ins></p>
 
-    <p>The requested URL <code id="req-path">/</code> was not found on this server. &nbsp;<ins>That&rsquo;s all we know.</ins></p>
+    <p>
+      <span data-i18n="pre">The requested URL</span>
+      <code id="req-path" dir="ltr">/</code>
+      <span data-i18n="post">was not found on this server. That&rsquo;s all we know.</span>
+    </p>
   </div>
 
   <p class="tg-wrap">
-    <a class="tg" href="https://t.me/ELSAyedAshRaf" target="_blank" rel="noopener">
+    <a class="tg" id="tg" href="https://t.me/ELSAyedAshRaf" target="_blank" rel="noopener" aria-label="Telegram: @ELSAyedAshRaf">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.47l-.38 5.34c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.86c.97.54 1.66.26 1.9-.9l3.44-16.1.01-.01c.28-1.29-.47-1.79-1.42-1.44L1.1 9.9C-.16 10.4-.15 11.1.87 11.4l5.24 1.63L18.28 5.5c.57-.38 1.09-.17.66.21z"/></svg>
       @ELSAyedAshRaf
     </a>
   </p>
 
+</div><!-- /.page -->
+
   <footer>
     <div class="grp">
-      <a href="#">Advertising</a>
-      <a href="#">Business</a>
-      <a href="#">How Search works</a>
+      <a href="https://ads.google.com/" target="_blank" rel="noopener" data-i18n="adv">Advertising</a>
+      <a href="https://business.google.com/" target="_blank" rel="noopener" data-i18n="biz">Business</a>
+      <a href="https://www.google.com/search/howsearchworks/" target="_blank" rel="noopener" data-i18n="how">How Search works</a>
     </div>
     <div class="grp">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-i18n="priv">Privacy</a>
+      <a href="https://policies.google.com/terms" target="_blank" rel="noopener" data-i18n="terms">Terms</a>
+      <span class="langs" role="group" aria-label="Language">
+        <button type="button" class="lang" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang" data-set-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" class="lang" data-set-lang="ckb" lang="ckb" aria-pressed="false">کوردی</button>
+      </span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.3 3a9 9 0 1 0 8.7 11.3A7.2 7.2 0 0 1 12.3 3z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
     </div>
   </footer>
 
 <script>
-  (function(){
-    var p = location.pathname || '/';
-    var el = document.getElementById('req-path');
-    if (el) el.textContent = p;
-  })();
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+
+  var I18N = {
+    en: {
+      title: 'Error 404 (Not Found)!!1',
+      err: 'That\u2019s an error.',
+      pre: 'The requested URL',
+      post: 'was not found on this server. That\u2019s all we know.',
+      adv: 'Advertising',
+      biz: 'Business',
+      how: 'How Search works',
+      priv: 'Privacy',
+      terms: 'Terms',
+      tg: 'Contact the site owner on Telegram',
+      theme: 'Switch color theme',
+      toggleToDark: 'Switch to dark theme',
+      toggleToLight: 'Switch to light theme'
+    },
+    ar: {
+      title: '\u062e\u0637\u0623 404 (\u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f)!!1',
+      err: '\u062d\u062f\u062b \u062e\u0637\u0623 \u0645\u0627.',
+      pre: '\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0639\u0646\u0648\u0627\u0646 URL \u0627\u0644\u0645\u0637\u0644\u0648\u0628',
+      post: '\u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645. \u0647\u0630\u0627 \u0643\u0644 \u0645\u0627 \u0646\u0639\u0631\u0641\u0647.',
+      adv: '\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062a',
+      biz: '\u0627\u0644\u0623\u0639\u0645\u0627\u0644',
+      how: '\u0643\u064a\u0641 \u064a\u0639\u0645\u0644 \u0628\u062d\u062b Google',
+      priv: '\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629',
+      terms: '\u0627\u0644\u0628\u0646\u0648\u062f',
+      tg: '\u062a\u0648\u0627\u0635\u0644 \u0645\u0639 \u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0644\u0649 \u062a\u0644\u064a\u062c\u0631\u0627\u0645',
+      theme: '\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0645\u0638\u0647\u0631',
+      toggleToDark: '\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0638\u0647\u0631 \u0627\u0644\u062f\u0627\u0643\u0646',
+      toggleToLight: '\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0638\u0647\u0631 \u0627\u0644\u0641\u0627\u062a\u062d'
+    },
+    ckb: {
+      title: '\u0647\u06d5\u06b5\u06d5 404 (\u0646\u06d5\u062f\u06c6\u0632\u0631\u0627\u06cc\u06d5\u0648\u06d5)!!1',
+      err: '\u0647\u06d5\u06b5\u06d5\u06cc\u06a9 \u0695\u0648\u0648\u06cc\u062f\u0627.',
+      pre: '\u0628\u06d5\u0633\u062a\u06d5\u0631\u06cc \u062f\u0627\u0648\u0627\u06a9\u0631\u0627\u0648',
+      post: '\u0644\u06d5\u0645 \u0633\u06ce\u0631\u06a4\u06d5\u0631\u06d5\u062f\u0627 \u0646\u06d5\u062f\u06c6\u0632\u0631\u0627\u06cc\u06d5\u0648\u06d5. \u0626\u06d5\u0645\u06d5 \u0647\u06d5\u0645\u0648\u0648 \u0626\u06d5\u0648\u06d5\u06cc\u06d5 \u06a9\u06d5 \u062f\u06d5\u06cc\u0632\u0627\u0646\u06cc\u0646.',
+      adv: '\u0695\u06cc\u06a9\u0644\u0627\u0645',
+      biz: '\u0628\u0627\u0632\u0631\u06af\u0627\u0646\u06cc',
+      how: '\u0686\u06c6\u0646\u06cc\u06d5\u062a\u06cc \u06a9\u0627\u0631\u06a9\u0631\u062f\u0646\u06cc \u06af\u06d5\u0695\u0627\u0646',
+      priv: '\u062a\u0627\u06cc\u0628\u06d5\u062a\u0645\u06d5\u0646\u062f\u06cc',
+      terms: '\u0645\u06d5\u0631\u062c\u06d5\u06a9\u0627\u0646',
+      tg: '\u067e\u06d5\u06cc\u0648\u06d5\u0646\u062f\u06cc \u0628\u06d5 \u062e\u0627\u0648\u06d5\u0646\u06cc \u0645\u0627\u0644\u067e\u06d5\u0695\u06d5 \u0644\u06d5 \u062a\u06ce\u0644\u06ce\u06af\u0631\u0627\u0645',
+      theme: '\u06af\u06c6\u0695\u06cc\u0646\u06cc \u0695\u06d5\u0646\u06af',
+      toggleToDark: '\u06af\u06c6\u0695\u06cc\u0646 \u0628\u06c6 \u0695\u06d5\u0646\u06af\u06cc \u062a\u0627\u0631\u06cc\u06a9',
+      toggleToLight: '\u06af\u06c6\u0695\u06cc\u0646 \u0628\u06c6 \u0695\u06d5\u0646\u06af\u06cc \u0695\u0648\u0648\u0646'
+    }
+  };
+
+  var STRINGS = I18N.en;
+  var path = document.getElementById('req-path');
+  var toggle = document.getElementById('theme-toggle');
+  var tg = document.getElementById('tg');
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+
+  function currentLang() {
+    var l = root.getAttribute('data-lang');
+    return I18N[l] ? l : 'en';
+  }
+
+  function applyLang(lang) {
+    STRINGS = I18N[lang] || I18N.en;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    root.setAttribute('data-lang', lang);
+    document.title = STRINGS.title;
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (STRINGS[key]) el.textContent = STRINGS[key];
+    });
+
+    tg.setAttribute('aria-label', STRINGS.tg + ': @ELSAyedAshRaf');
+    langButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+    syncThemeLabel();
+  }
+
+  function applyTheme(theme, persist) {
+    root.setAttribute('data-theme', theme);
+    if (persist) {
+      try { localStorage.setItem('s404-theme', theme); } catch (e) {}
+    }
+    syncThemeLabel();
+  }
+
+  function syncThemeLabel() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var label = dark ? STRINGS.toggleToLight : STRINGS.toggleToDark;
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
+  /* ---------- behaviour ---------- */
+
+  if (path) {
+    path.textContent = location.pathname || '/';
+  }
+
+  applyLang(currentLang());
+
+  toggle.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+  langButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      applyLang(lang);
+      try { localStorage.setItem('s404-lang', lang); } catch (e) {}
+    });
+  });
+
+  // Follow the system setting until the visitor picks a theme explicitly.
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq) {
+    var onChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('s404-theme'); } catch (err) {}
+      if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
+  // Reveal: the fade-in is the entrance animation, so no flash of English text.
+  root.classList.remove('booting');
+  var page = document.querySelector('.page');
+  if (page) page.classList.add('reveal');
+})();
 </script>
 </body>
 </html>
